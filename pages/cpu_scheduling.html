@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPU Scheduling Visualizer — panadol.NET</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cpu.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">PANADOL<span>.NET</span></div>
+  <div class="auth-buttons">
+    <button class="btn-home" onclick="window.location.href='../index.html'">HOME</button>
+    <button class="btn-logout">LOGOUT</button>
+  </div>
+</header>
+
+<div class="function-container-wide">
+  <!-- TITLE -->
+  <div class="header-titles">
+    <h2 class="section-title">PROCESS SCHEDULING VISUALIZER</h2>
+    <div class="theory-btn-wrap">
+      <button class="btn-theory" id="howToUseBtn">THEORY</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- ALGO SIDEBAR -->
+    <div class="algorithm-selector">
+      <button class="btn-algo active" data-algo="FCFS">FCFS</button>
+      <button class="btn-algo" data-algo="SJF">SJF</button>
+      <button class="btn-algo" data-algo="SRTF">SRTF</button>
+      <button class="btn-algo" data-algo="ROUND ROBIN">Round Robin</button>
+      <button class="btn-algo" data-algo="PRIORITY">Priority</button>
+      <button class="btn-algo" data-algo="COMPARE">Compare All</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-grid-complex">
+
+      <!-- LEFT COL -->
+      <div class="left-col">
+
+        <!-- PROCESS TABLE -->
+        <div class="panel">
+          <div class="panel-header">Process Table</div>
+          <div class="panel-content">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:28px"></th>
+                  <th>PID</th>
+                  <th>Arrival</th>
+                  <th>Burst</th>
+                  <th>Priority</th>
+                </tr>
+              </thead>
+              <tbody id="process-tbody">
+                <tr>
+                  <td><span class="color-dot" style="background:#00ffff;box-shadow:0 0 6px #00ffff"></span></td>
+                  <td class="pid-text">P1</td>
+                  <td><input class="num-input" type="number" min="0" value="0"></td>
+                  <td><input class="num-input" type="number" min="1" value="10"></td>
+                  <td><input class="num-input priority-input" type="number" min="1" value="3" disabled></td>
+                </tr>
+                <tr>
+                  <td><span class="color-dot" style="background:#3b82f6;box-shadow:0 0 6px #3b82f6"></span></td>
+                  <td class="pid-text">P2</td>
+                  <td><input class="num-input" type="number" min="0" value="1"></td>
+                  <td><input class="num-input" type="number" min="1" value="8"></td>
+                  <td><input class="num-input priority-input" type="number" min="1" value="2" disabled></td>
+                </tr>
+                <tr>
+                  <td><span class="color-dot" style="background:#facc15;box-shadow:0 0 6px #facc15"></span></td>
+                  <td class="pid-text">P3</td>
+                  <td><input class="num-input" type="number" min="0" value="2"></td>
+                  <td><input class="num-input" type="number" min="1" value="12"></td>
+                  <td><input class="num-input priority-input" type="number" min="1" value="1" disabled></td>
+                </tr>
+                <tr>
+                  <td><span class="color-dot" style="background:#10b981;box-shadow:0 0 6px #10b981"></span></td>
+                  <td class="pid-text">P4</td>
+                  <td><input class="num-input" type="number" min="0" value="3"></td>
+                  <td><input class="num-input" type="number" min="1" value="6"></td>
+                  <td><input class="num-input priority-input" type="number" min="1" value="4" disabled></td>
+                </tr>
+                <tr>
+                  <td><span class="color-dot" style="background:#ef4444;box-shadow:0 0 6px #ef4444"></span></td>
+                  <td class="pid-text">P5</td>
+                  <td><input class="num-input" type="number" min="0" value="4"></td>
+                  <td><input class="num-input" type="number" min="1" value="9"></td>
+                  <td><input class="num-input priority-input" type="number" min="1" value="2" disabled></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="action-row">
+              <button class="btn-action btn-add">+ Add Process</button>
+              <button class="btn-action btn-remove">- Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALGORITHM PARAMETERS -->
+        <div class="panel">
+          <div class="panel-header">Algorithm Parameters</div>
+          <div class="panel-content">
+
+            <div id="param-empty">
+              <p class="italic-note">No parameters needed.</p>
+            </div>
+
+            <div id="param-rr" style="display:none">
+              <div class="param-row">
+                <label class="neon-label">Time Quantum: <span class="highlight-val" id="tq-display">2</span></label>
+                <input type="range" class="slider" id="tq-slider" min="1" max="10" value="2">
+              </div>
+            </div>
+
+            <div id="param-priority" style="display:none">
+              <div class="param-row">
+                <label class="neon-label">Preemption Mode</label>
+                <div class="toggle-group">
+                  <button class="btn-toggle active">Non-Preemptive</button>
+                  <button class="btn-toggle">Preemptive</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="param-mlfq" style="display:none">
+              <div class="param-row">
+                <label class="neon-label">Queue Levels: <span class="highlight-val" id="ql-display">3</span></label>
+                <input type="range" class="slider" id="ql-slider" min="2" max="5" value="3">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAYBACK -->
+        <div class="panel">
+          <div class="panel-header">Playback</div>
+          <div class="panel-content">
+            <div class="playback-controls">
+              <button class="btn-play-action btn-green" id="btnRun">RUN</button>
+              <button class="btn-play-action btn-blue" id="btnStep">STEP</button>
+              <button class="btn-play-action btn-red" id="btnReset">RESET</button>
+            </div>
+            <div class="speed-row">
+              <label class="neon-label">Speed: <span class="highlight-val" id="speed-display">5x</span></label>
+              <input type="range" class="slider" id="speed-slider" min="1" max="10" value="5">
+            </div>
+            <div class="speed-row">
+              <label class="neon-label">Time: <span class="highlight-val" id="time-display">0</span></label>
+              <input type="range" class="slider" id="time-slider" min="0" max="100" value="0">
+            </div>
+          </div>
+        </div>
+      </div><!-- /left-col -->
+
+      <!-- RIGHT COL -->
+      <div class="right-col">
+
+        <!-- GANTT CHART -->
+        <div class="panel">
+          <div class="panel-header" id="gantt-title">Gantt Chart FCFS</div>
+          <div class="panel-content">
+            <div class="visual-area" id="gantt-area" style="min-height:160px">
+              <span class="placeholder-text">Click Run to start visualization...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROCESS STATES & READY QUEUE -->
+        <div class="panel">
+          <div class="panel-header">Process States &amp; Ready Queue</div>
+          <div class="panel-content">
+            <div class="visual-area" id="states-area" style="min-height:80px;justify-content:flex-start;flex-wrap:wrap;gap:8px;padding:14px">
+              <span class="placeholder-text">State info will appear here...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERFORMANCE METRICS -->
+        <div class="panel">
+          <div class="panel-header">Performance Metrics</div>
+          <div class="panel-content" id="metrics-area">
+            <div class="visual-area" style="min-height:80px">
+              <span class="placeholder-text">Metrics will appear after simulation...</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /right-col -->
+    </div><!-- /dashboard-grid-complex -->
+  </div><!-- /main-layout -->
+</div><!-- /container -->
+
+<!-- THEORY MODAL -->
+<div class="modal" id="theoryModal">
+  <div class="modal-content">
+    <button class="close-theory">✕</button>
+    <div class="modal-title" id="theoryTitle">FCFS</div>
+    <div class="modal-body" id="theoryContent"></div>
+  </div>
+</div>
+<script src="../assets/js/cpu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+body { background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%); background-attachment: fixed; color: #cbd5e1; min-height: 100vh; overflow-x: hidden; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid #1e3a8a; }
+.logo { font-size: 28px; font-weight: 800; color: #ffffff; letter-spacing: 1px; text-transform: uppercase; }
+.logo span { color: #007bff; text-transform: uppercase; font-size: 16px; font-weight: 400; margin-left: 2px; }
+.auth-buttons { display: flex; align-items: center; }
+.auth-buttons button { padding: 10px 28px; margin-left: 15px; border-radius: 25px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.3s; background: transparent; text-transform: uppercase; }
+.btn-login { border: 2px solid #ff4d4d; color: #ff4d4d; }
+.btn-login:hover { background: #ff4d4d; color: white; box-shadow: 0 0 15px rgba(255, 77, 77, 0.6); }
+.btn-register { border: 2px solid #007bff; color: #007bff; }
+.btn-register:hover { background: #007bff; color: white; box-shadow: 0 0 15px rgba(0, 123, 255, 0.6); }
+.btn-logout { border: 2px solid #ffe600; color: #ffe600; }
+.btn-logout:hover { background: #ffe600; color: black; box-shadow: 0 0 15px rgba(255, 230, 0, 0.6); }
+#welcome-text { color: #00ffff; font-weight: bold; margin-right: 15px; font-size: 15px; letter-spacing: 1px; }
+.hero { text-align: center; padding: 100px 20px 50px; }
+.glow-text { font-size: 40px; font-weight: 700; letter-spacing: 5px; color: #ffffff; text-shadow: 0 0 10px rgba(0, 123, 255, 0.8), 0 0 20px rgba(0, 123, 255, 0.4); margin-bottom: 40px; }
+.search-container { display: flex; max-width: 600px; margin: 0 auto; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 123, 255, 0.3); border-radius: 35px; padding: 6px; }
+.search-container input { flex: 1; background: transparent; border: none; color: white; padding: 10px 20px; outline: none; font-size: 16px; }
+.btn-search { background: #007bff; color: white; border: none; padding: 12px 35px; border-radius: 30px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.btn-search:hover { background: #0056b3; box-shadow: 0 0 15px rgba(0, 123, 255, 0.5); }
+.cards-grid { display: flex; justify-content: center; gap: 30px; padding: 50px 20px; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; }
+.card { background-color: #0f172a; border: 2px solid #1e3a8a; border-bottom: 6px solid #1e3a8a; border-radius: 16px; width: 260px; height: 100px; display: flex; justify-content: center; align-items: center; transition: all 0.4s ease; cursor: pointer; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6); position: relative; }
+.card h3 { font-size: 18px; letter-spacing: 2px; color: #ffffff; text-align: center; font-weight: 700; text-transform: uppercase; transition: 0.4s; }
+#card-cpu:hover { border-bottom: 6px solid #00ffff; box-shadow: 0 15px 25px -5px rgba(0, 255, 255, 0.4); transform: translateY(-8px) scale(1.05); }
+#card-cpu:hover h3 { color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 1); }
+#card-paging:hover { border-bottom: 6px solid #00ff88; box-shadow: 0 15px 25px -5px rgba(0, 255, 136, 0.4); transform: translateY(-8px) scale(1.05); }
+#card-paging:hover h3 { color: #00ff88; text-shadow: 0 0 10px rgba(0, 255, 136, 1); }
+#card-deadlock:hover { border-bottom: 6px solid #ffe600; box-shadow: 0 15px 25px -5px rgba(255, 230, 0, 0.4); transform: translateY(-8px) scale(1.05); }
+#card-deadlock:hover h3 { color: #ffe600; text-shadow: 0 0 10px rgba(255, 230, 0, 1); }
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); }
+.modal-content { background: #0f172a; margin: 8% auto; padding: 40px; border: 2px solid #007bff; width: 400px; border-radius: 25px; position: relative; }
+.close { position: absolute; right: 25px; top: 20px; color: #94a3b8; font-size: 28px; cursor: pointer; transition: 0.3s; }
+.close:hover { color: white; }
+#modalTitle { text-align: center; margin-bottom: 30px; color: #ffffff; font-size: 24px; letter-spacing: 3px; }
+#authForm { display: flex; flex-direction: column; gap: 20px; }
+.input-wrapper { position: relative; width: 100%; display: flex; align-items: center; }
+.input-wrapper input, #usernameInput { width: 100%; background: #1e293b; border: 1px solid #334155; padding: 15px; color: white; border-radius: 15px; outline: none; transition: 0.3s; }
+.input-wrapper input:focus, #usernameInput:focus { border-color: #007bff; box-shadow: 0 0 10px rgba(0, 123, 255, 0.2); }
+.toggle-password { position: absolute; right: 15px; cursor: pointer; user-select: none; font-size: 18px; filter: grayscale(1); }
+#passwordRules { list-style: none; padding: 0; margin: -5px 0 10px 5px; text-align: left; font-size: 13px; font-weight: bold; }
+#passwordRules li { margin-bottom: 8px; transition: 0.3s; }
+#passwordRules li.invalid { color: #ff4d4d; }
+#passwordRules li.valid { color: #00ff88; }
+.btn-submit { background: #007bff; color: white; border: none; padding: 15px; border-radius: 15px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+.btn-submit:hover { opacity: 0.9; }

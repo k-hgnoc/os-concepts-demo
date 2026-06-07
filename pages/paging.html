@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paging Replacement — PANADOL.NET</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/paging.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">PANADOL<span>.NET</span></div>
+  <div class="auth-buttons">
+    <span id="subpage-welcome"></span>
+    <button class="btn-home" onclick="window.location.href='../index.html'">HOME</button>
+    <button class="btn-logout" id="logoutBtn">LOGOUT</button>
+  </div>
+</header>
+
+<div class="function-container-wide">
+  <div class="header-titles">
+    <h2 class="section-title">PAGE REPLACEMENT VISUALIZER</h2>
+    <div class="header-sub">OS MEMORY MANAGEMENT — INTERACTIVE SIMULATION</div>
+    <div class="top-btns">
+      <button class="btn-compare-top" id="compareTopBtn">COMPARE</button>
+      <button class="btn-theory" id="theoryBtn">THEORY</button>
+    </div>
+  </div>
+
+  <!-- MODE TABS -->
+  <div class="mode-tabs">
+    <button class="btn-tab active" data-mode="single">SINGLE ALGORITHM</button>
+    <button class="btn-tab" data-mode="compare">COMPARE MODE</button>
+  </div>
+
+  <!-- ===== SINGLE MODE ===== -->
+  <div id="singleMode">
+    <div class="main-layout">
+      <!-- SIDEBAR -->
+      <div class="algorithm-selector">
+        <button class="btn-algo active" data-algo="FIFO">FIFO</button>
+        <button class="btn-algo" data-algo="LRU">LRU</button>
+        <button class="btn-algo" data-algo="CLOCK">CLOCK</button>
+        <button class="btn-algo" data-algo="OPT">OPT</button>
+      </div>
+
+      <div class="dashboard-grid-complex">
+        <!-- LEFT COL -->
+        <div class="left-col">
+
+          <div class="panel">
+            <div class="panel-header">Input Data</div>
+            <div class="panel-content">
+              <label class="neon-label">Reference String:</label>
+              <div class="ref-tags" id="tagContainer"></div>
+              <div class="tag-input-box">
+                <input type="text" id="pageInput" class="tag-text-input" placeholder="Page #" inputmode="numeric" maxlength="3">
+                <button class="btn-tag-add" id="addPageBtn">Add</button>
+              </div>
+              <div class="preset-hint">Chuỗi nhanh:</div>
+              <div class="preset-row">
+                <button class="btn-preset" data-str="7,0,1,2,0,3,0,4,2,3,0,3">Classic</button>
+                <button class="btn-preset" data-str="1,2,3,4,1,2,5,1,2,3,4,5">FIFO Ex</button>
+                <button class="btn-preset" data-str="2,3,2,1,5,2,4,5,3,2,5,2">LRU Ex</button>
+                <button class="btn-preset" data-str="1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6">Long</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">Parameters</div>
+            <div class="panel-content">
+              <div class="param-row">
+                <label class="neon-label">Number of Frames: <span class="highlight-val" id="frame-display">3</span></label>
+                <input type="range" class="slider" id="frame-slider" min="1" max="8" value="3" step="1">
+              </div>
+              <div class="param-row" style="margin-bottom:4px">
+                <label class="neon-label">Speed: <span class="highlight-val" id="speed-display">1x</span></label>
+                <input type="range" class="slider" id="speed-slider" min="1" max="5" value="1" step="1">
+              </div>
+              <div class="speed-presets">
+                <button class="btn-spd active" data-spd="1">1x</button>
+                <button class="btn-spd" data-spd="2">2x</button>
+                <button class="btn-spd" data-spd="3">3x</button>
+                <button class="btn-spd" data-spd="5">5x</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">Simulation Controls</div>
+            <div class="panel-content">
+              <div class="playback-controls">
+                <button class="btn-play-action btn-green" id="simulateBtn">▶ RUN</button>
+                <button class="btn-play-action btn-blue" id="stepBtn">⏭ STEP</button>
+                <button class="btn-play-action btn-red" id="resetBtn">↺ RESET</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">Statistics</div>
+            <div class="panel-content">
+              <div class="metrics-top">
+                <div class="metric-card">
+                  <div class="m-label">Page Faults</div>
+                  <div class="m-val red" id="faultDisplay">0</div>
+                </div>
+                <div class="metric-card">
+                  <div class="m-label">Total Hits</div>
+                  <div class="m-val" id="hitDisplay">0</div>
+                </div>
+                <div class="metric-card">
+                  <div class="m-label">Fault Rate</div>
+                  <div class="m-val blue" id="rateDisplay">—</div>
+                </div>
+                <div class="metric-card">
+                  <div class="m-label">Hit Rate</div>
+                  <div class="m-val amber" id="hitRateDisplay">—</div>
+                </div>
+              </div>
+              <div class="mini-chart" id="miniChart"></div>
+            </div>
+          </div>
+
+        </div><!-- /left-col -->
+
+        <!-- RIGHT COL -->
+        <div class="right-col">
+
+          <div class="panel">
+            <div class="panel-header" id="visual-title">Memory States (FIFO) <span id="runDot" style="display:none" class="run-dot"></span></div>
+            <div class="panel-content">
+              <div class="step-dots" id="stepDots"></div>
+              <div class="visual-area" id="visualArea">
+                <span class="placeholder-text">Thêm trang và nhấn RUN...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header" id="algoVizTitle">Algorithm State — FIFO</div>
+            <div class="panel-content">
+              <div id="algoVizArea"><div style="color:#4a7a5a;font-size:12px;text-align:center;padding:10px">Chạy simulation để xem trạng thái thuật toán...</div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">Step Log <span class="log-count" id="logCount">0 bước</span></div>
+            <div class="panel-content">
+              <div class="log-list" id="logArea"><div style="color:#4a7a5a;font-size:12px;text-align:center;padding:8px">Chưa có sự kiện...</div></div>
+            </div>
+          </div>
+
+        </div><!-- /right-col -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COMPARE MODE ===== -->
+  <div id="compareMode" style="display:none">
+    <div class="panel cmp-input-panel">
+      <div class="panel-header">Input (dùng chung)</div>
+      <div class="panel-content">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1;min-width:200px">
+            <label class="neon-label">Reference String (phân cách bằng dấu phẩy):</label>
+            <input type="text" id="cmpInput" class="tag-text-input" style="width:100%" placeholder="e.g. 7,0,1,2,0,3,0,4,2,3" value="7,0,1,2,0,3,0,4,2,3,0,3">
+          </div>
+          <div style="min-width:130px">
+            <label class="neon-label">Frames: <span class="highlight-val" id="cmpFrameDisplay">3</span></label>
+            <input type="range" class="slider" id="cmpFrameSlider" min="1" max="8" value="3" step="1">
+          </div>
+          <button class="btn-play-action btn-green" style="min-width:100px;flex:0;padding:10px 18px" id="cmpRunBtn">▶ RUN ALL</button>
+        </div>
+        <div class="preset-row" style="margin-top:10px">
+          <button class="btn-preset" data-cmp="7,0,1,2,0,3,0,4,2,3,0,3">Classic</button>
+          <button class="btn-preset" data-cmp="1,2,3,4,1,2,5,1,2,3,4,5">FIFO Anomaly</button>
+          <button class="btn-preset" data-cmp="2,3,2,1,5,2,4,5,3,2,5,2">LRU Demo</button>
+          <button class="btn-preset" data-cmp="1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6">Long</button>
+        </div>
+      </div>
+    </div>
+    <div class="cmp-grid" id="compareGrid">
+      <div style="grid-column:1/-1;text-align:center;color:#4a7a5a;padding:32px;font-size:13px">Nhấn RUN ALL để so sánh các thuật toán...</div>
+    </div>
+  </div>
+
+</div><!-- /function-container-wide -->
+
+<!-- THEORY MODAL -->
+<div class="modal" id="theoryModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div class="modal-title" id="theoryModalTitle">THEORY</div>
+      <button class="close-theory" id="closeTheory">×</button>
+    </div>
+    <div class="modal-tabs" id="theoryTabs"></div>
+    <div class="modal-body" id="theoryModalBody"></div>
+  </div>
+</div>
+<script src="../assets/js/paging.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadlock Visualizer — PANADOL.NET</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/deadlock.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">PANADOL<span>.NET</span></div>
+  <div class="auth-buttons">
+    <span id="subpage-welcome"></span>
+    <button class="btn-home" onclick="window.location.href='../index.html'">HOME</button>
+    <button class="btn-logout" id="logoutBtn">LOGOUT</button>
+  </div>
+</header>
+
+<div class="function-container-wide">
+  <div class="header-titles">
+    <h2 class="section-title">DEADLOCK AVOIDANCE VISUALIZER</h2>
+    <div class="header-sub" style="margin-top:6px">OS CONCURRENCY &amp; RESOURCE MANAGEMENT</div>
+    <div class="theory-btn-wrap">
+      <button class="btn-theory" id="howToUseBtn">■ THEORY</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- SIDEBAR -->
+    <div class="algorithm-selector">
+      <button class="btn-algo active" data-algo="CONDITION">DEADLOCK CONDITIONS</button>
+      <button class="btn-algo" data-algo="RESOURCE_GRAPH">RESOURCE-ALLOCATION GRAPH</button>
+      <button class="btn-algo" data-algo="PREVENTION">PREVENTION</button>
+      <button class="btn-algo" data-algo="AVOIDANCE">AVOIDANCE (BANKER'S)</button>
+      <button class="btn-algo" data-algo="DETECTION">DETECTION</button>
+      <button class="btn-algo" data-algo="RECOVERY">RECOVERY</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-grid-complex">
+
+      <!-- ===== LEFT COL ===== -->
+      <div class="left-col" id="leftCol"></div>
+
+      <!-- ===== RIGHT COL ===== -->
+      <div class="right-col" id="rightCol"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- THEORY MODAL -->
+<div class="modal" id="theoryModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div class="modal-title" id="theoryModalTitle">THEORY</div>
+      <button class="modal-close" id="closeTheory">×</button>
+    </div>
+    <div class="modal-tabs" id="theoryTabs"></div>
+    <div class="modal-body" id="theoryModalBody"></div>
+  </div>
+</div>
+<script src="../assets/js/deadlock.js" defer></script>
+
+</body>
+</html>
